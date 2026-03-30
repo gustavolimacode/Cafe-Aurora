@@ -1,0 +1,298 @@
+/* =============================================
+   CAFÉ AURORA — style.css
+   Paleta: creme, marrom caramelo, off-white
+   Fonte display: Playfair Display
+   Fonte corpo: Lato
+   ============================================= */
+
+/* --- VARIÁVEIS DE COR E TIPOGRAFIA --- */
+:root {
+  --cream:        #faf6f1;      /* fundo principal */
+  --cream-dark:   #f0e9df;      /* fundo alternativo / cards */
+  --brown:        #6b3f1f;      /* cor principal de destaque */
+  --brown-light:  #9c6b3c;      /* marrom suave para textos secundários */
+  --brown-hover:  #7d4a25;      /* hover dos botões */
+  --text-main:    #2d1e10;      /* texto principal (escuro quente) */
+  --text-muted:   #8a6a52;      /* texto secundário */
+  --border:       #ddd0c0;      /* bordas */
+  --white:        #ffffff;
+  --whatsapp:     #25d366;      /* verde oficial do WhatsApp */
+  --whatsapp-h:   #1ebe5c;
+
+  --radius:       12px;
+  --shadow:       0 2px 12px rgba(107, 63, 31, 0.10);
+}
+
+/* --- RESET BÁSICO --- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--cream);
+  color: var(--text-main);
+  font-family: 'Lato', sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* =============================================
+   CABEÇALHO
+   ============================================= */
+.header {
+  background-color: var(--brown);
+  color: var(--white);
+  text-align: center;
+  padding: 2.5rem 1.25rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Detalhe decorativo sutil no fundo do header */
+.header::before {
+  content: '';
+  position: absolute;
+  top: -40px; left: -40px;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.05);
+  pointer-events: none;
+}
+.header::after {
+  content: '';
+  position: absolute;
+  bottom: -60px; right: -30px;
+  width: 260px; height: 260px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.04);
+  pointer-events: none;
+}
+
+.header-inner {
+  position: relative; /* fica acima dos ::before / ::after */
+}
+
+.header-tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.65);
+  margin-bottom: 0.5rem;
+}
+
+.header-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 8vw, 3.2rem);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+  margin-bottom: 0.4rem;
+}
+
+.header-subtitle {
+  font-size: 0.95rem;
+  font-style: italic;
+  color: rgba(255,255,255,0.72);
+  font-family: 'Playfair Display', serif;
+}
+
+/* =============================================
+   NAVEGAÇÃO POR CATEGORIA
+   ============================================= */
+.category-nav {
+  display: flex;
+  gap: 0.5rem;
+  padding: 1rem 1.25rem;
+  overflow-x: auto;           /* permite rolar no celular */
+  -webkit-overflow-scrolling: touch;
+  background: var(--cream-dark);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* Esconde a barra de rolagem horizontal, mas mantém a funcionalidade */
+.category-nav::-webkit-scrollbar { display: none; }
+.category-nav { scrollbar-width: none; }
+
+/* Botão de categoria */
+.cat-btn {
+  flex-shrink: 0;             /* não deixa o botão encolher */
+  padding: 0.45rem 1.1rem;
+  border: 1.5px solid var(--border);
+  border-radius: 999px;       /* pílula */
+  background: var(--white);
+  color: var(--text-muted);
+  font-family: 'Lato', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+  letter-spacing: 0.03em;
+}
+
+.cat-btn:hover {
+  border-color: var(--brown-light);
+  color: var(--brown);
+}
+
+/* Botão ativo (categoria selecionada) */
+.cat-btn.active {
+  background: var(--brown);
+  color: var(--white);
+  border-color: var(--brown);
+}
+
+/* =============================================
+   ÁREA DO CARDÁPIO
+   ============================================= */
+.menu-container {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 2rem;
+}
+
+/* Título de cada seção de categoria */
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: var(--brown);
+  margin: 1.8rem 0 1rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1.5px solid var(--border);
+}
+
+/* Quando só uma categoria está visível, remove o margin top extra */
+.section-title:first-child {
+  margin-top: 0.3rem;
+}
+
+/* =============================================
+   CARDS DE ITENS
+   ============================================= */
+.item-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.1rem;
+  margin-bottom: 0.75rem;
+  box-shadow: var(--shadow);
+  transition: box-shadow 0.2s;
+}
+
+.item-card:hover {
+  box-shadow: 0 4px 18px rgba(107, 63, 31, 0.15);
+}
+
+/* Lado esquerdo: nome + descrição */
+.item-info {
+  flex: 1;
+}
+
+.item-name {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 0.2rem;
+}
+
+.item-desc {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+/* Lado direito: preço */
+.item-price {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--brown);
+  white-space: nowrap;  /* impede que o preço quebre linha */
+  padding-top: 0.05rem;
+}
+
+/* =============================================
+   MENSAGEM QUANDO NENHUM ITEM É ENCONTRADO
+   ============================================= */
+.empty-msg {
+  text-align: center;
+  color: var(--text-muted);
+  font-style: italic;
+  margin-top: 2rem;
+  font-size: 0.95rem;
+}
+
+/* =============================================
+   RODAPÉ
+   ============================================= */
+.footer {
+  background: var(--brown);
+  color: rgba(255,255,255,0.8);
+  text-align: center;
+  padding: 2rem 1.25rem;
+  margin-top: 1rem;
+}
+
+.footer-text {
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+}
+
+/* Botão do WhatsApp */
+.whatsapp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: var(--whatsapp);
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 0.7rem 1.5rem;
+  border-radius: 999px;
+  transition: background 0.2s, transform 0.15s;
+  margin-bottom: 1.2rem;
+}
+
+.whatsapp-btn:hover {
+  background: var(--whatsapp-h);
+  transform: scale(1.03);
+}
+
+.footer-credits {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.45);
+}
+
+/* =============================================
+   RESPONSIVIDADE — ajustes finos para telas
+   muito pequenas (< 360 px)
+   ============================================= */
+@media (max-width: 360px) {
+  .header-title {
+    font-size: 1.8rem;
+  }
+  .item-card {
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .item-price {
+    align-self: flex-end;
+  }
+}
