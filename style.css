@@ -219,7 +219,7 @@ body {
 
 /* Lado direito: preço */
 .item-price {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Open sans', serif;
   font-size: 1.05rem;
   font-weight: 500;
   color: var(--brown);
@@ -294,5 +294,22 @@ body {
   }
   .item-price {
     align-self: flex-end;
+  }
+}
+
+
+/* Desktop: categorias quebram linha */
+@media (min-width: 768px) {
+  .category-nav {
+    display: flex;
+    flex-wrap: wrap; /* permite ir para a linha de baixo */
+    justify-content: center;
+    overflow-x: visible; /* mostra todas as categorias sem rolagem */
+    gap: 0.75rem;
+    padding: 1rem 2rem;
+  }
+
+  .cat-btn {
+    flex-shrink: 0;
   }
 }
